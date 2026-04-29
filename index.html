@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emberroad: A Fantasy Trail</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="Emberroad">
+        <div class="hero__backdrop"></div>
+        <div class="hero__content">
+          <p class="eyebrow">A high-fantasy trail game</p>
+          <h1>Emberroad</h1>
+          <p>
+            Lead a small household from the royal capital to the wild borderlands.
+            Buy your gear, survive the road, and found a village beyond the last watchtower.
+          </p>
+        </div>
+      </section>
+
+      <section class="game-frame" aria-live="polite">
+        <aside class="status-panel">
+          <div>
+            <p class="panel-label">Journey</p>
+            <h2 id="route-title">Dawnspire to Thornmere Reach</h2>
+          </div>
+          <div class="progress-track" aria-label="Journey progress">
+            <div id="progress-fill"></div>
+          </div>
+          <div class="next-stop" id="next-stop"></div>
+          <div class="capacity-meter" id="capacity-meter"></div>
+          <div class="stat-grid">
+            <div>
+              <span>Day</span>
+              <strong id="day-stat">1</strong>
+            </div>
+            <div>
+              <span>Miles</span>
+              <strong id="mile-stat">0 / 820</strong>
+            </div>
+            <div>
+              <span>Gold</span>
+              <strong id="gold-stat">0</strong>
+            </div>
+            <div>
+              <span>Pace</span>
+              <strong id="pace-stat">Steady</strong>
+            </div>
+          </div>
+          <div class="party-list" id="party-list"></div>
+        </aside>
+
+        <section class="main-panel">
+          <div class="resource-bar" aria-label="Resources">
+            <div class="inventory-list" id="inventory-list"></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Game screens">
+            <button id="tab-setup" class="tab is-active" type="button">Outfitting</button>
+            <button id="tab-road" class="tab" type="button" disabled>Road</button>
+            <button id="tab-log" class="tab" type="button">Chronicle</button>
+          </div>
+
+          <div id="setup-screen" class="screen is-active">
+            <div class="screen-heading">
+              <div>
+                <p class="panel-label">Market of Dawnspire</p>
+                <h2>Outfit your company</h2>
+              </div>
+              <button id="reroll-party" class="secondary-button" type="button">Reroll party</button>
+            </div>
+            <div id="setup-party" class="character-grid"></div>
+            <div class="shop-layout">
+              <div>
+                <h3>Vehicles</h3>
+                <div id="vehicle-options" class="option-stack"></div>
+              </div>
+              <div>
+                <h3>Supplies</h3>
+                <div id="supply-shop" class="shop-grid"></div>
+              </div>
+            </div>
+            <div class="setup-actions">
+              <button id="start-journey" class="primary-button" type="button">Set out</button>
+              <p id="setup-warning"></p>
+            </div>
+          </div>
+
+          <div id="road-screen" class="screen">
+            <div id="location-banner" class="location-banner"></div>
+            <div class="pace-controls" aria-label="Travel pace">
+              <button class="pace-button" type="button" data-pace="cautious">
+                Cautious
+                <small>Safer, less food</small>
+              </button>
+              <button class="pace-button is-selected" type="button" data-pace="steady">
+                Steady
+                <small>Balanced risk</small>
+              </button>
+              <button class="pace-button" type="button" data-pace="hard">
+                Hard
+                <small>Fast, costly</small>
+              </button>
+            </div>
+            <div id="event-card" class="event-card"></div>
+            <div class="road-actions">
+              <button id="travel-button" class="primary-button" type="button">Travel onward</button>
+              <button id="rest-button" class="secondary-button" type="button">Make camp</button>
+              <button id="forage-button" class="secondary-button" type="button">Forage</button>
+              <button id="town-button" class="secondary-button" type="button">Visit town</button>
+            </div>
+            <div id="town-market" class="town-market"></div>
+          </div>
+
+          <div id="log-screen" class="screen">
+            <div class="screen-heading">
+              <div>
+                <p class="panel-label">Company chronicle</p>
+                <h2>What the road remembers</h2>
+              </div>
+              <button id="new-game" class="secondary-button" type="button">New journey</button>
+            </div>
+            <ol id="log-list" class="log-list"></ol>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
